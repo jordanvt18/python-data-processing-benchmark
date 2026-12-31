@@ -1,0 +1,253 @@
+engine,operation,phase,threads,replicate,seconds,rss_peak_mb
+pandas,csv_read,io,1,1,0.28102409999701194,532.78515625
+polars,csv_read,io,1,1,0.13751219998812303,377.5625
+R data.table,csv_read,io,1,1,0.42,292.44140625
+pandas,csv_write,io,1,1,2.2222193000197876,494.10546875
+polars,csv_write,io,1,1,0.19640380001510493,340.01953125
+R data.table,csv_write,io,1,1,0.17,256.4375
+pandas,join,compute,1,1,0.0778297999931965,492.98828125
+polars,join,compute,1,1,0.06041669999831356,449.94140625
+R data.table,join,compute,1,1,0.31,271.59765625
+pandas,filter_aggregate,compute,1,1,0.051674799993634224,603.69921875
+polars,filter_aggregate,compute,1,1,0.02464629997848533,450.54296875
+R data.table,filter_aggregate,compute,1,1,0.17,259.50390625
+pandas,sort,compute,1,1,0.2390169000136666,517.96875
+polars,sort,compute,1,1,0.14544920000480488,450.3515625
+R data.table,sort,compute,1,1,0.38,261.703125
+pandas,pipeline,compute,1,1,0.07386680002673529,602.078125
+polars,pipeline,compute,1,1,0.03166310000233352,451.9140625
+R data.table,pipeline,compute,1,1,0.27,268.8828125
+polars,csv_read,io,1,2,0.13392490000114776,375.77734375
+R data.table,csv_read,io,1,2,0.42,291.8203125
+pandas,csv_read,io,1,2,0.2857054999913089,499.09765625
+polars,csv_write,io,1,2,0.19686450000153854,346.01953125
+R data.table,csv_write,io,1,2,0.17,258.30859375
+pandas,csv_write,io,1,2,2.39288560001296,498.4609375
+polars,join,compute,1,2,0.05037870001979172,450.41015625
+R data.table,join,compute,1,2,0.25,274.16015625
+pandas,join,compute,1,2,0.05877060000784695,604.44140625
+polars,filter_aggregate,compute,1,2,0.021493999985978007,452.3671875
+R data.table,filter_aggregate,compute,1,2,0.15,262.11328125
+pandas,filter_aggregate,compute,1,2,0.04207940000924282,510.8125
+polars,sort,compute,1,2,0.11937780000152998,424.80078125
+R data.table,sort,compute,1,2,0.33,264.4921875
+pandas,sort,compute,1,2,0.20144979999167845,577.9921875
+polars,pipeline,compute,1,2,0.0305641999875661,426.1171875
+R data.table,pipeline,compute,1,2,0.3,262.9921875
+pandas,pipeline,compute,1,2,0.0743615000101272,529.80078125
+R data.table,csv_read,io,1,3,0.4,291.73046875
+pandas,csv_read,io,1,3,0.2742902999743819,531.203125
+polars,csv_read,io,1,3,0.12944200000492856,378.71484375
+R data.table,csv_write,io,1,3,0.17,259.22265625
+pandas,csv_write,io,1,3,2.336230400018394,494.3203125
+polars,csv_write,io,1,3,0.1874582000018563,341.3203125
+R data.table,join,compute,1,3,0.32,271.04296875
+pandas,join,compute,1,3,0.06333030000678264,494.97265625
+polars,join,compute,1,3,0.04988890001550317,447.109375
+R data.table,filter_aggregate,compute,1,3,0.15,255.66796875
+pandas,filter_aggregate,compute,1,3,0.04198760000872426,601.953125
+polars,filter_aggregate,compute,1,3,0.01904159999685362,450.0546875
+R data.table,sort,compute,1,3,0.33,267.11328125
+pandas,sort,compute,1,3,0.1940323000017088,518.44140625
+polars,sort,compute,1,3,0.10703600000124425,426.05078125
+R data.table,pipeline,compute,1,3,0.26,267.73046875
+pandas,pipeline,compute,1,3,0.07360569998854771,576.34375
+polars,pipeline,compute,1,3,0.028608599997824058,425.70703125
+pandas,csv_read,io,1,4,0.2827668999962043,521.46484375
+polars,csv_read,io,1,4,0.12028089998057112,391.27734375
+R data.table,csv_read,io,1,4,0.4,285.17578125
+pandas,csv_write,io,1,4,2.34697650000453,545.1796875
+polars,csv_write,io,1,4,0.18408010000712238,391.875
+R data.table,csv_write,io,1,4,0.17,261.00390625
+pandas,join,compute,1,4,0.06097950000548735,500.1875
+polars,join,compute,1,4,0.04569259998970665,452.59375
+R data.table,join,compute,1,4,0.25,274.17578125
+pandas,filter_aggregate,compute,1,4,0.04295360000105575,602.48046875
+polars,filter_aggregate,compute,1,4,0.02018549997592345,452.45703125
+R data.table,filter_aggregate,compute,1,4,0.16,260.18359375
+pandas,sort,compute,1,4,0.23308999999426305,520.0546875
+polars,sort,compute,1,4,0.12514590000500903,425.73828125
+R data.table,sort,compute,1,4,0.38,263.58203125
+pandas,pipeline,compute,1,4,0.07659090001834556,577.21484375
+polars,pipeline,compute,1,4,0.03003069999977015,427.421875
+R data.table,pipeline,compute,1,4,0.28,260.75
+polars,csv_read,io,1,5,0.14611239999067038,375.9765625
+R data.table,csv_read,io,1,5,0.52,292.2109375
+pandas,csv_read,io,1,5,0.34245619998546317,495.35546875
+polars,csv_write,io,1,5,0.22833799998625182,344.03125
+R data.table,csv_write,io,1,5,0.17,263.31640625
+pandas,csv_write,io,1,5,2.2878240999998525,493.25
+polars,join,compute,1,5,0.05478189999121241,453.86328125
+R data.table,join,compute,1,5,0.28,270.61328125
+pandas,join,compute,1,5,0.07032070000423118,606.78515625
+polars,filter_aggregate,compute,1,5,0.023961600003531203,455.94921875
+R data.table,filter_aggregate,compute,1,5,0.16,260.4609375
+pandas,filter_aggregate,compute,1,5,0.04496810000273399,519.16015625
+polars,sort,compute,1,5,0.11868120002327487,422.08203125
+R data.table,sort,compute,1,5,0.31,264.3828125
+pandas,sort,compute,1,5,0.23693919999641366,576.4453125
+polars,pipeline,compute,1,5,0.031471299997065216,422.37109375
+R data.table,pipeline,compute,1,5,0.51,264.6875
+pandas,pipeline,compute,1,5,0.11119809999945574,523.6171875
+R data.table,csv_read,io,1,6,1.02,291.48828125
+pandas,csv_read,io,1,6,0.9502343999920413,522.47265625
+polars,csv_read,io,1,6,0.5242022999736946,370.0703125
+R data.table,csv_write,io,1,6,0.73,256.00390625
+pandas,csv_write,io,1,6,3.3090682000038214,469.50390625
+polars,csv_write,io,1,6,0.26920109998900443,315.703125
+R data.table,join,compute,1,6,0.34,272.57421875
+pandas,join,compute,1,6,0.11678420001408085,468.16796875
+polars,join,compute,1,6,0.07153040001867339,420.75
+R data.table,filter_aggregate,compute,1,6,0.26,256.8984375
+pandas,filter_aggregate,compute,1,6,0.07892140001058578,570.75390625
+polars,filter_aggregate,compute,1,6,0.030968800012487918,419.3359375
+R data.table,sort,compute,1,6,0.55,262.015625
+pandas,sort,compute,1,6,0.27372560001094826,482.98828125
+polars,sort,compute,1,6,0.1409286999842152,388.4140625
+R data.table,pipeline,compute,1,6,0.36,263.921875
+pandas,pipeline,compute,1,6,0.12433819999569096,538.58984375
+polars,pipeline,compute,1,6,0.04731399999582209,389.1484375
+pandas,csv_read,io,1,7,0.4613639000162948,487.4609375
+polars,csv_read,io,1,7,0.19618100000661798,359.5
+R data.table,csv_read,io,1,7,0.98,290.984375
+pandas,csv_write,io,1,7,4.202585599996382,508.63671875
+polars,csv_write,io,1,7,0.32635069999378175,358.2265625
+R data.table,csv_write,io,1,7,0.19,262.5859375
+pandas,join,compute,1,7,0.06869970000116155,462.0625
+polars,join,compute,1,7,0.04466769998543896,439.08203125
+R data.table,join,compute,1,7,0.29,272.69140625
+pandas,filter_aggregate,compute,1,7,0.09713949999422766,575.7890625
+polars,filter_aggregate,compute,1,7,0.027678999991621822,426.3828125
+R data.table,filter_aggregate,compute,1,7,0.42,255.859375
+pandas,sort,compute,1,7,0.4931661000009626,476.59765625
+polars,sort,compute,1,7,0.3388297000201419,421.640625
+R data.table,sort,compute,1,7,0.39,261.2109375
+pandas,pipeline,compute,1,7,0.1237115999974776,572.20703125
+polars,pipeline,compute,1,7,0.04012590000638738,435.48828125
+R data.table,pipeline,compute,1,7,0.63,264.96875
+pandas,csv_read,io,4,1,0.6597624999994878,567.4140625
+polars,csv_read,io,4,1,0.08118689997354522,412.58203125
+R data.table,csv_read,io,4,1,0.64,295.7421875
+pandas,csv_write,io,4,1,4.071638399997028,549.3515625
+polars,csv_write,io,4,1,0.1996295000135433,396.95703125
+R data.table,csv_write,io,4,1,0.12,257.34765625
+pandas,join,compute,4,1,0.10570089999237098,549.28125
+polars,join,compute,4,1,0.05304119997890666,515.16015625
+R data.table,join,compute,4,1,0.5,282.125
+pandas,filter_aggregate,compute,4,1,0.06656609999481589,658.71484375
+polars,filter_aggregate,compute,4,1,0.02759770001284778,504.73828125
+R data.table,filter_aggregate,compute,4,1,0.28,254.65625
+pandas,sort,compute,4,1,0.43986929999664426,560.0234375
+polars,sort,compute,4,1,0.11816819998784922,491.984375
+R data.table,sort,compute,4,1,0.6,272.8203125
+pandas,pipeline,compute,4,1,0.1712954999820795,639.0078125
+polars,pipeline,compute,4,1,0.029538300004787743,487.38671875
+R data.table,pipeline,compute,4,1,0.58,257.33984375
+polars,csv_read,io,4,2,0.11703599998145364,423.08203125
+R data.table,csv_read,io,4,2,0.5,289.33984375
+pandas,csv_read,io,4,2,0.43127530001220293,544.1953125
+polars,csv_write,io,4,2,0.09418049998930655,394.5859375
+R data.table,csv_write,io,4,2,0.21,257.359375
+pandas,csv_write,io,4,2,4.514311900013126,545.6640625
+polars,join,compute,4,2,0.03746419999515638,501.6640625
+R data.table,join,compute,4,2,0.3,281.06640625
+pandas,join,compute,4,2,0.09121050001704134,655.40625
+polars,filter_aggregate,compute,4,2,0.011859299993375316,500.63671875
+R data.table,filter_aggregate,compute,4,2,0.26,262.484375
+pandas,filter_aggregate,compute,4,2,0.09501590000581928,552.5546875
+polars,sort,compute,4,2,0.10677149999537505,485.42578125
+R data.table,sort,compute,4,2,0.43,273.328125
+pandas,sort,compute,4,2,0.34264709998387843,639.6484375
+polars,pipeline,compute,4,2,0.027101100014988333,488.28125
+R data.table,pipeline,compute,4,2,0.36,263.80078125
+pandas,pipeline,compute,4,2,0.09390110001550056,559.04296875
+R data.table,csv_read,io,4,3,0.44,293.9453125
+pandas,csv_read,io,4,3,0.47984919999726117,564.53515625
+polars,csv_read,io,4,3,0.07677259997581132,410.8046875
+R data.table,csv_write,io,4,3,0.11,264.0703125
+pandas,csv_write,io,4,3,3.2790574000100605,540.4765625
+polars,csv_write,io,4,3,0.12547810000251047,389.33203125
+R data.table,join,compute,4,3,0.44,281.06640625
+pandas,join,compute,4,3,0.0925670999858994,538.55859375
+polars,join,compute,4,3,0.04190829998697154,493.828125
+R data.table,filter_aggregate,compute,4,3,0.33,261.12890625
+pandas,filter_aggregate,compute,4,3,0.14738300000317395,644.46484375
+polars,filter_aggregate,compute,4,3,0.016151800024090335,493.703125
+R data.table,sort,compute,4,3,0.78,272.30078125
+pandas,sort,compute,4,3,0.7170495000027586,537.06640625
+polars,sort,compute,4,3,0.19435770000563934,471.07421875
+R data.table,pipeline,compute,4,3,0.51,267.5
+pandas,pipeline,compute,4,3,0.14796549998573028,619.0625
+polars,pipeline,compute,4,3,0.025700800004415214,469.8515625
+pandas,csv_read,io,4,4,0.5163964999956079,554.9609375
+polars,csv_read,io,4,4,0.1013610000081826,409.62109375
+R data.table,csv_read,io,4,4,0.58,296.4296875
+pandas,csv_write,io,4,4,4.573683800001163,560.5390625
+polars,csv_write,io,4,4,0.11500489999889396,409.96875
+R data.table,csv_write,io,4,4,0.09,258.6328125
+pandas,join,compute,4,4,0.08169350001844577,524.52734375
+polars,join,compute,4,4,0.037112000019988045,482.3984375
+R data.table,join,compute,4,4,0.31,281.28515625
+pandas,filter_aggregate,compute,4,4,0.06391090000397526,633.18359375
+polars,filter_aggregate,compute,4,4,0.010850799997569993,479.1015625
+R data.table,filter_aggregate,compute,4,4,0.28,256.3984375
+pandas,sort,compute,4,4,0.32868899998720735,529.02734375
+polars,sort,compute,4,4,0.08390239998698235,485.65625
+R data.table,sort,compute,4,4,0.42,272.37109375
+pandas,pipeline,compute,4,4,0.11433219999889843,638.2109375
+polars,pipeline,compute,4,4,0.021204100019531325,488.69140625
+R data.table,pipeline,compute,4,4,0.42,266.3828125
+polars,csv_read,io,4,5,0.07957670002360828,402.88671875
+R data.table,csv_read,io,4,5,0.27,285.0703125
+pandas,csv_read,io,4,5,0.2657543999957852,523.9296875
+polars,csv_write,io,4,5,0.06409840000560507,370.22265625
+R data.table,csv_write,io,4,5,0.05,261.390625
+pandas,csv_write,io,4,5,2.723972399980994,521.9296875
+polars,join,compute,4,5,0.03208730000187643,481.37890625
+R data.table,join,compute,4,5,0.32,281.09765625
+pandas,join,compute,4,5,0.09017090001725592,635.5390625
+polars,filter_aggregate,compute,4,5,0.011561799998162314,482.5390625
+R data.table,filter_aggregate,compute,4,5,0.19,265.37890625
+pandas,filter_aggregate,compute,4,5,0.05361919998540543,530.49609375
+polars,sort,compute,4,5,0.06727070000488311,489.0703125
+R data.table,sort,compute,4,5,0.32,271.90625
+pandas,sort,compute,4,5,0.33892999999807216,632.28125
+polars,pipeline,compute,4,5,0.026882600010139868,484.72265625
+R data.table,pipeline,compute,4,5,0.4,264.796875
+pandas,pipeline,compute,4,5,0.10872570000356063,550.28125
+R data.table,csv_read,io,4,6,0.46,293.69140625
+pandas,csv_read,io,4,6,0.40714359999401495,551.6171875
+polars,csv_read,io,4,6,0.09331149997888133,397.7421875
+R data.table,csv_write,io,4,6,0.08,260.5390625
+pandas,csv_write,io,4,6,2.614850899990415,522.86328125
+polars,csv_write,io,4,6,0.07283789999200962,372.5
+R data.table,join,compute,4,6,0.25,278.66015625
+pandas,join,compute,4,6,0.06522170000243932,516.14453125
+polars,join,compute,4,6,0.02783780000754632,482.9296875
+R data.table,filter_aggregate,compute,4,6,0.16,262.83203125
+pandas,filter_aggregate,compute,4,6,0.04579070000909269,633.32421875
+polars,filter_aggregate,compute,4,6,0.008626499999081716,504.49609375
+R data.table,sort,compute,4,6,0.28,276.91015625
+pandas,sort,compute,4,6,0.21003409998957068,532.5
+polars,sort,compute,4,6,0.05327649999526329,489.5078125
+R data.table,pipeline,compute,4,6,0.27,262.2734375
+pandas,pipeline,compute,4,6,0.07424899999750778,614.96484375
+polars,pipeline,compute,4,6,0.013789699994958937,465.578125
+pandas,csv_read,io,4,7,0.29962790000718087,540.30859375
+polars,csv_read,io,4,7,0.051431600004434586,400.33203125
+R data.table,csv_read,io,4,7,0.34,284.58984375
+pandas,csv_write,io,4,7,2.3431448999908753,554.4921875
+polars,csv_write,io,4,7,0.06646660002297722,427.80859375
+R data.table,csv_write,io,4,7,0.06,261.91015625
+pandas,join,compute,4,7,0.06572489999234676,523.8125
+polars,join,compute,4,7,0.031118599988985807,506.05859375
+R data.table,join,compute,4,7,0.25,285.70703125
+pandas,filter_aggregate,compute,4,7,0.05090800000471063,630.0234375
+polars,filter_aggregate,compute,4,7,0.009926400001859292,481.41796875
+R data.table,filter_aggregate,compute,4,7,0.17,265.0546875
+pandas,sort,compute,4,7,0.3393559999822173,527.47265625
+polars,sort,compute,4,7,0.08084750000853091,486.4375
+R data.table,sort,compute,4,7,0.36,271.73046875
+pandas,pipeline,compute,4,7,0.1112149000109639,637.796875
+polars,pipeline,compute,4,7,0.0208993999985978,509.625
+R data.table,pipeline,compute,4,7,0.31,258.4921875
