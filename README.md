@@ -1,133 +1,104 @@
 # Python Data Processing Benchmark
 
-> **Status:** `Research Prototype` → evidencia para decisión de stack · **Domain:** Data Engineering / Performance · **Last validated:** 2025
+Comparación reproducible de **pandas**, **Polars** y **`data.table` de R**. No se presentan
+resultados anteriores como evidencia actual; los notebooks y datos históricos permanecen como
+material de referencia.
 
-[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Benchmarks](https://img.shields.io/badge/Benchmarks-Pandas%20%7C%20Polars%20%7C%20data.table-8b5cf6)](src/benchmarks.py)
+## Versiones y alcance 2027
 
-## 📌 Executive Summary
+Versiones estables comprobadas en los registros oficiales el **2026-12-31**:
 
-Comparativa reproducible de rendimiento entre **Pandas, Polars y Data.table** (vía `datatable`) en
-operaciones comunes de procesamiento de datos: tiempo de ejecución, uso de memoria y escalabilidad.
-Evidencia empírica con protocolo controlado (warmup, repeticiones, tamaños de datos) para que
-equipos de datos decidan su stack con datos, no con opiniones.
+| Motor | Versión | Registro |
+|---|---:|---|
+| pandas | 3.1.2 | [PyPI](https://pypi.org/project/pandas/3.1.2/) |
+| Polars | 2.2.0 | [PyPI](https://pypi.org/project/polars/2.2.0/) |
+| `data.table` para R | 1.18.6.1 | [CRAN](https://cran.r-project.org/web/packages/data.table/) |
+| Python `datatable` | 1.1.0 (2023-12-01) | [PyPI](https://pypi.org/project/datatable/1.1.0/) |
 
-## 🎯 Business Impact & KPIs
+Python `datatable` es un paquete distinto; **no** es la implementación de R y no forma parte de la
+comparación principal. Está separado en `requirements-python-datatable-optional.txt`; el release
+1.1.0 no publica wheel CPython 3.13.
 
-| Business problem | KPI optimized | Baseline | Target | Observed |
-|---|---|---|---|---|
-| Stack de procesamiento elegido sin evidencia | Tiempo de ejecución por operación | Pandas (referencia) | Documentar gap | **2–10× más rápido (Polars/data.table)** según operación |
-| Costo de infraestructura por uso ineficiente de memoria | Pico de memoria por operación | Pandas (referencia) | Menor pico | **Hasta ~50% menos memoria** en joins/agrupaciones |
-| Resultados no reproducibles entre equipos | Protocolo de benchmark reproducible | Ad-hoc | Documentado | **Notebooks + tests versionados** |
+## Entorno aislado
 
-**Por qué importa:** en pipelines de datos, una elección informada de librería reduce horas de
-cómputo y costo de infraestructura sin cambiar la lógica de negocio.
+Windows PowerShell:
 
-## 🧠 Methodology & Statistical Rigor
-
-- **Hipótesis:** Polars y data.table superan a Pandas en operaciones a gran escala (joins,
-  agrupaciones, filtros) con menor uso de memoria.
-- **Enfoque:** benchmark controlado con **warmup**, **múltiples repeticiones** y conjuntos de datos de
-  tamaño creciente (`sample_data.csv`, `sample_large.csv`); métricas de tiempo y memoria por
-  operación (básicas y avanzadas).
-- **Supuestos:** las operaciones comparadas son representativas de cargas de trabajo reales de
-  ciencia de datos; el hardware de referencia se documenta para reproducibilidad.
-- **Tests de estabilidad:** tests unitarios del harness (`tests/test_benchmarks.py`) y notebooks
-  ejecutables de punta a punta (`notebooks/01-03`).
-
-### Ecuaciones clave
-
-Speedup relativo de la librería $L$ frente a Pandas en la operación $o$:
-
-$$\text{speedup}_{L,o} = \frac{\bar{t}_{\text{pandas},o}}{\bar{t}_{L,o}}, \qquad \bar{t} = \frac{1}{R}\sum_{r=1}^{R} t_r$$
-
-## 🏗️ System Architecture
-
-```mermaid
-flowchart TB
-    subgraph DATA["Data"]
-        A1["sample_data.csv"]
-        A2["sample_large.csv"]
-    end
-    subgraph HARNESS["Benchmark Harness"]
-        B1["src/benchmarks.py"]
-        B2["src/utils.py"]
-    end
-    subgraph ENGINES["Engines"]
-        C1["Pandas"]
-        C2["Polars"]
-        C3["Data.table (datatable)"]
-    end
-    subgraph OUT["Output"]
-        D1["Notebooks 01-03"]
-        D2["Tests"]
-    end
-    A1 --> B1
-    A2 --> B1
-    B1 --> C1 & C2 & C3
-    C1 & C2 & C3 --> D1
-    B2 --> D1
-    D1 --> D2
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements-benchmark.txt
+.\.venv\Scripts\python -m pip freeze > requirements-benchmark.lock.txt
 ```
 
-## 📊 Results
+Las dependencias directas del benchmark están fijadas en `requirements-benchmark.txt`. Tras una
+instalación exitosa, el comando `pip freeze` genera el lock local de dependencias transitivas. No
+cambia Python ni instala paquetes globalmente.
+El lock transitivo observado en el entorno local está guardado en
+`requirements-benchmark.lock.txt`. Para reproducir R, configure `R_LIBS_USER` a
+`.venv/r-library` y asegure `Rscript` 4.4.1 en `PATH`. El script `scripts/benchmark_2027.R`
+verifica `data.table` 1.18.6.1 y lee `category` y `event_time` como texto en ambas rutas de lectura.
+No instale el paquete Python `datatable` para satisfacer ese requisito.
 
-| Metric | Value | Detail |
-|---|---|---|
-| Operaciones básicas | Documentadas | Notebook `01_basic_operations.ipynb` |
-| Operaciones avanzadas | Documentadas | Notebook `02_advanced-operations-notebook.ipynb` |
-| Memoria | Comparativa dedicada | Notebook `03_memory-comparison-notebook.ipynb` |
-| Harness | Tests unitarios | `tests/test_benchmarks.py` |
+## Uso y metodología
 
-*Resultados numéricos completos y tablas comparativas en los notebooks del repositorio.*
+Primero ejecute el smoke test (256 filas deterministas, esquema/nulls y equivalencia de salidas):
 
-## 🛠️ Tech Stack
-
-| Layer | Tools |
-|---|---|
-| Orquestación | Python 3.8+, notebooks Jupyter |
-| Motores evaluados | pandas, polars, datatable |
-| Calidad | pytest (harness), estructura `src/` + `tests/` |
-
-## 📂 Project Structure
-
-```
-.
-├── src/
-│   ├── benchmarks.py      # Suite de benchmarks
-│   └── utils.py           # Utilidades del harness
-├── notebooks/
-│   ├── 01_basic_operations.ipynb
-│   ├── 02_advanced-operations-notebook.ipynb
-│   └── 03_memory-comparison-notebook.ipynb
-├── data/
-│   ├── sample_data.csv
-│   └── sample_large.csv
-├── tests/test_benchmarks.py
-├── requirements.txt, setup.py
-└── LICENSE
+```powershell
+.\.venv\Scripts\python benchmark_2027.py --smoke
+.\.venv\Scripts\python -m pytest -q
 ```
 
-## 🚀 Quick Start
+Después, por separado, ejecute el dataset público existente del repositorio (predeterminado) o un
+dataset sintético reproducible:
 
-```bash
-git clone https://github.com/jordanvt18/python-data-processing-benchmark
-cd python-data-processing-benchmark
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-# 1. Ejecutar tests del harness
-pytest
-# 2. Ejecutar la suite
-python -m src.benchmarks
-# 3. Explorar notebooks (jupyter lab)
+```powershell
+.\.venv\Scripts\python benchmark_2027.py
+.\.venv\Scripts\python benchmark_2027.py --synthetic-rows 1000000 --seed 2027
 ```
 
-**Requisitos:** Python 3.8+, pandas, polars, datatable (ver `requirements.txt`).
+Cada ejecución usa 7 repeticiones alternadas como mínimo, un calentamiento, 1 y 4 threads, mide
+lectura/escritura CSV separadas del cómputo, y compara join many-to-one, filtro+agregación, sort y
+pipeline end-to-end. No se incluye Parquet: el entorno R/Arrow común no está verificado. Antes de una
+ejecución real se comprueban RAM disponible y carga CPU; se aborta en caso de memoria insuficiente o
+carga concurrente alta. RSS es el pico absoluto del proceso y sus descendientes, muestreado cada 10 ms; incluye el entorno de ejecución y no representa memoria incremental de la operación. Los límites de hilos no garantizan paralelismo de cada operación. El reloj de R tiene resolución más gruesa en Windows; se presentan medianas e IQR, no mejoras universales.
 
-## 📈 Monitoring & Governance
+Las salidas se guardan en una carpeta nueva bajo `results/2027/`: observaciones CSV, metadatos y
+resúmenes JSON, figura SVG con mediana e IQR y `actions.log`. Las columnas, tipos, cardinalidad,
+nulls y salidas de cada operación se validan antes de medir; los floats usan tolerancia relativa y
+absoluta de `1e-9`. Solo se comparan los motores que ejecutaron con el mismo esquema y dataset; no se
+declara ganador de antemano.
+El modo de benchmark rechaza pandas/Polars distintos de 3.1.2/2.2.0 para evitar resultados con
+versiones no fijadas; `--smoke` sí puede validar el harness con versiones ya instaladas.
 
-- **Reproducibilidad:** hardware y versiones documentados en los notebooks; harness con seed controlada.
-- **Extensibilidad:** nueva operación = nueva función en `benchmarks.py` + caso en tests.
-- **Uso en decisión:** resultados traducidos a recomendación de stack en el README de cada notebook; evidencia lista para revisión de arquitectura.
+## Estado de validación local
+
+Checkout de trabajo basado en `origin/main` `30d8fbd`. Entorno local verificado: Python 3.13.5,
+pandas 3.1.2, Polars 2.2.0, R 4.4.1 y `data.table` 1.18.6.1 desde `.venv/r-library`. La regresión
+inicial de R que transformaba timestamps a UTC está corregida y probada. La puerta de recursos ahora
+ignora exclusivamente PID 0 de Windows (`System Idle Process`); conserva el límite de memoria,
+el límite de CPU del sistema y el control de procesos reales. El RSS de R suma lanzador y
+descendientes porque `Rscript.exe` crea el proceso que ejecuta R.
+
+`python -m pytest -q`: **9 passed**. El smoke validó las seis operaciones en pandas, Polars y R
+`data.table` con 1 y 4 threads. La corrida medida usó `data/sample_large.csv` (1,000,000 filas,
+55,521,353 bytes), 7 repeticiones alternadas y 1 calentamiento, en Windows 11 x64, Intel Family 6
+Model 154, 20 logical CPUs, Python 3.13.5, pandas 3.1.2, Polars 2.2.0, R 4.4.1 y data.table 1.18.6.1.
+Al pasar la puerta: 3.06 GiB RAM disponible, 5.5% CPU total y ningún proceso real por encima del
+umbral. Los intervalos son Q1–Q3; las tablas completas, RSS, datos crudos y figura SVG están en
+[`results/2027/20261231T165240017664/`](results/2027/20261231T165240017664/).
+
+Mediana en segundos (Q1–Q3), dataset real:
+
+| Operación | pandas 1T | pandas 4T | Polars 1T | Polars 4T | R data.table 1T | R data.table 4T |
+|---|---:|---:|---:|---:|---:|---:|
+| CSV read | 0.286 (0.282–0.402) | 0.431 (0.353–0.498) | 0.138 (0.132–0.171) | 0.081 (0.078–0.097) | 0.420 (0.410–0.750) | 0.460 (0.390–0.540) |
+| CSV write | 2.347 (2.312–2.851) | 3.279 (2.669–4.293) | 0.197 (0.192–0.249) | 0.094 (0.070–0.120) | 0.170 (0.170–0.180) | 0.090 (0.070–0.115) |
+| Filter + aggregate | 0.045 (0.043–0.065) | 0.064 (0.052–0.081) | 0.024 (0.021–0.026) | 0.012 (0.010–0.014) | 0.160 (0.155–0.215) | 0.260 (0.180–0.280) |
+| Join | 0.069 (0.062–0.074) | 0.090 (0.074–0.092) | 0.050 (0.048–0.058) | 0.037 (0.032–0.040) | 0.290 (0.265–0.315) | 0.310 (0.275–0.380) |
+| Pipeline | 0.077 (0.074–0.117) | 0.111 (0.101–0.131) | 0.031 (0.030–0.036) | 0.026 (0.021–0.027) | 0.300 (0.275–0.435) | 0.400 (0.335–0.465) |
+| Sort | 0.237 (0.217–0.256) | 0.339 (0.334–0.391) | 0.125 (0.119–0.143) | 0.084 (0.074–0.112) | 0.380 (0.330–0.385) | 0.420 (0.340–0.515) |
+
+Las salidas de las seis operaciones se validaron entre los tres motores; joins preservaron un millón
+de filas y agregaciones produjeron cuatro grupos. Una corrida preliminar se descartó de la publicación porque el RSS de R subestimó memoria al medir solo el lanzador. La tabla usa exclusivamente la corrida corregida. Sin conclusión universal de ganador; las diferencias de escalado y los intervalos dependen de la operación. Consulte los artefactos y el registro de la corrida publicada.
+
+Los datos existentes `data/sample_data.csv` y `data/sample_large.csv` no se sobrescriben. Los
+resultados anteriores en notebooks se consideran históricos y no se combinan con esta ejecución.

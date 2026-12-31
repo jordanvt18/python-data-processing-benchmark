@@ -1,0 +1,3 @@
+# Separate optional Python package; this is NOT R's data.table.
+# PyPI release 1.1.0 was published 2023-12-01 and has no CPython 3.13 wheel.
+datatable==1.1.0

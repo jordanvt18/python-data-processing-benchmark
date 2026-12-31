@@ -7,12 +7,15 @@ setup(
     install_requires=[
         'pandas>=2.0.0',
         'polars>=0.19.0',
-        'datatable>=1.0.0',
         'numpy>=1.20.0',
         'jupyter>=1.0.0',
         'matplotlib>=3.5.0',
         'seaborn>=0.11.0',
+        'psutil>=7.0.0',
     ],
+    extras_require={
+        'python-datatable': ['datatable==1.1.0'],
+    },
     author="Jordan V",
     author_email="jordanviion@gmail.com",
     description="Benchmark comparativo entre Pandas, Polars y Data.table",
